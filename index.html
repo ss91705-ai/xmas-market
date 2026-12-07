@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聖誕市集攤主招募</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 跟傳單同一個聲音 — 親切、俐落
+   IDEA: 整頁就是那張聖誕市集傳單的延伸
+   PICTURE: 傳單原圖的聖誕老人＋黑貓場景；星星、拐杖糖、聖誕樹、手套散落各段
+   COLOUR and TYPE: 白底、墨黑、聖誕綠 #1f4d36、番茄紅 #e8532a、星星黃 #f6dd3c；Archivo 900 + Noto Sans TC
+   LAYOUT: 傳單式首屏 → 流程 → 須知 → 單欄表單 → 查詢 → 公告 → FAQ，段落以黑線分隔 */
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--mute:#55554f;--line:#141414;--card:#fff;--green:#1f4d36;--red:#e8532a;--yel:#f6dd3c;--soft:#fbf8ef}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","Archivo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo","Noto Sans TC",sans-serif;font-weight:900;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,38px)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,18px);position:relative}
+.wrap{max-width:1080px;margin:0 auto;position:relative}
+.rule{border-top:2.5px solid var(--line)}
+.deco{position:absolute;pointer-events:none;user-select:none;height:auto}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:2.5px solid var(--line);border-radius:999px;background:var(--yel);color:#141414;font:700 16px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.ghost{background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--ink);color:#fff;font-size:13px;padding:8px max(5vw,18px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.demo button{font:inherit;border:1px solid currentColor;background:none;color:inherit;border-radius:99px;padding:4px 12px;cursor:pointer;min-height:32px}
+.demo button[aria-pressed=true]{background:var(--yel);color:#141414;border-color:var(--yel)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px;align-items:flex-start}
+.kick{font:700 clamp(15px,2vw,20px) "Archivo",sans-serif}
+.top h1{font-size:clamp(44px,8vw,86px);letter-spacing:-.01em;margin-top:4px}
+.when{font:700 clamp(16px,2vw,21px)/1.35 "Archivo",sans-serif;text-align:start}
+.scene{position:relative;max-width:760px;margin:clamp(14px,3vw,30px) auto 0}
+.scene>img{width:100%;height:auto;display:block}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,64px);margin-top:clamp(24px,4vw,40px)}
+.cols h3{font:900 15px "Archivo",sans-serif;margin-bottom:6px}
+.cols p{margin:0;font-size:clamp(16px,1.8vw,19px);line-height:1.6}
+.slash{list-style:none;margin:0;padding:0;font-size:clamp(16px,1.8vw,19px);line-height:1.6}
+.slash li::after{content:"/"}
+.slash li.em{font-weight:900;font-style:italic}.slash li.em::after{content:""}
+.free{display:inline-block;margin-top:16px;background:var(--red);color:#fff;border:2.5px solid var(--line);border-radius:16px;padding:8px 18px;font:900 clamp(22px,3vw,28px) "Noto Sans TC",sans-serif;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--line)}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-block:2.5px solid var(--line);margin-top:clamp(28px,4vw,44px);padding:14px max(5vw,18px)}
+.addr b{font:700 clamp(17px,2.3vw,26px) "Archivo","Noto Sans TC",sans-serif;flex:1 1 300px}
+.addr img{width:clamp(110px,14vw,160px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:26px}
+.status{font-size:14px;color:var(--mute)}
+.mit{width:clamp(44px,6vw,72px);left:46%;top:-6px;transform:rotate(-8deg)}
+@media(max-width:640px){.cols{grid-template-columns:1fr}.mit{left:auto;right:0;top:150px}}
+</style>
+<div class="demo" id="demo" hidden>
+  <b>預覽模式</b><span>尚未連接 Google Sheet，資料不會送出</span>
+  <button data-m="open" aria-pressed="true">報名中</button><button data-m="review" aria-pressed="false">審核中</button><button data-m="announced" aria-pressed="false">已公告</button>
+</div>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <img class="deco mit" src="img/mitten.png" alt="">
+    <div class="top">
+      <div>
+        <div class="kick">YOU ARE INVITED TO BE A VENDOR</div>
+        <h1>聖誕市集<br>攤主招募</h1>
+      </div>
+      <div class="when">DEC 19 – DEC 20<br>11:00 – 19:00<br>NO. 3, LN. 513,<br>MEITING ST.,<br>NORTH DIST., TAICHUNG CITY</div>
+    </div>
+    <div class="scene">
+      <img src="img/scene.jpg" alt="聖誕老人與黑貓站在雪地小屋前的插畫" width="1045" height="695">
+    </div>
+    <div class="cols">
+      <div>
+        <h3>THIS CHRISTMAS</h3>
+        <p>我們想邀請有個性的品牌一起擺攤！一個可以逛、可以聊、一起感受節日氣氛的小市集。</p>
+        <div class="free">免攤位費</div>
+      </div>
+      <div>
+        <h3>FOR VENDORS</h3>
+        <ul class="slash">
+          <li>免攤位費、不抽成</li>
+          <li>攤位以長桌為主</li>
+          <li id="fDeadline">12/9 報名截止</li>
+          <li id="fAnnounce">12/10 公告錄取</li>
+          <li class="em">個性選品優先！</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#apply" id="ctaApply">我要報名 →</a>
+      <a class="btn ghost" href="#check">查詢審核結果</a>
+    </div>
+    <p class="status" id="heroStatus" style="text-align:center"></p>
+  </div>
+  <div class="addr" style="margin-inline:calc(-1*max(5vw,18px))">
+    <b>→ 台中市北區梅亭街 513 巷 3 號</b>
+    <img src="img/seeyou.png" alt="See you there!">
+  </div>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.step{background:#fff;border:2.5px solid var(--line);border-radius:22px;padding:22px}
+.step .d{display:inline-block;font:700 13px "Archivo",sans-serif;border:1.5px solid var(--line);border-radius:99px;padding:1px 10px;margin-bottom:10px}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.step.on{background:var(--yel);box-shadow:4px 4px 0 var(--line)}.step.on p{color:#3a3a32}.step.on .d{background:#fff}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <img class="deco" src="img/star.png" alt="" style="width:clamp(60px,8vw,96px);right:0;top:-10px;transform:rotate(10deg)">
+    <h2>報名流程</h2>
+    <div class="steps" id="steps">
+      <div class="step" data-k="open"><span class="d" id="sd1">即日起 – 12/9</span><h3>1　線上自助報名</h3><p>填完下方表單就完成報名，不用私訊、不用另外寄資料。</p></div>
+      <div class="step" data-k="review"><span class="d">12/9 – 12/10</span><h3>2　主辦審核</h3><p>以個性選品為主，會以獨特性商品為優先。</p></div>
+      <div class="step" data-k="announced"><span class="d" id="sd3">12/10 公告</span><h3>3　公布錄取攤主</h3><p>名單公布在本頁，也可用手機號碼查詢個人結果。</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:22px}
+.rules div{padding:16px 0;border-top:1.5px solid var(--line)}
+.rules b{display:block;font-size:17px}
+.rules p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.hl{background:linear-gradient(transparent 55%,var(--yel) 55%);color:inherit}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+</style>
+<section class="band rule">
+  <img class="deco" src="img/cane.png" alt="" style="width:clamp(56px,8vw,100px);right:0;top:-34px">
+  <div class="wrap">
+    <h2>攤位須知</h2>
+    <p style="margin:10px 0 0;color:var(--mute)">報名前請先看完，表單最後會請你逐項確認。</p>
+    <div class="rules">
+      <div><b>免攤位費</b><p>主辦不收攤位費、不抽成，營收全歸攤主。</p></div>
+      <div><b>攤位以長桌為主</b><p>確切尺寸將於錄取公告時一併提供，請以長桌陳列為前提準備。</p></div>
+      <div><b><mark class="hl">座位不一定提供</mark></b><p>場地空間有限，攤主可能需要站著顧攤；是否能放椅凳視現場配置而定。</p></div>
+      <div><b><mark class="hl">不提供電源</mark></b><p>現場沒有可用插座，燈飾、刷卡機等請準備充電式或電池款。</p></div>
+      <div><b>兩天皆可出攤者優先</b><p>可只報單日，但兩天都能出攤會優先考量。</p></div>
+      <div><b>報名不等於錄取</b><p>12/10 公告結果；未錄取者不另行通知，可在本頁查詢。</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.formwrap{max-width:680px;margin:0 auto}
+fieldset{border:0;margin:34px 0 0;padding:0}
+legend{font:900 20px "Archivo","Noto Sans TC",sans-serif;padding:0;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+legend i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-size:15px}
+.f{margin-top:16px}
+.f>label,.f>.lab{display:block;font-weight:700;margin-bottom:6px}
+.req{color:var(--red);white-space:nowrap}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+input[type=text],input[type=tel],input[type=email],input[type=url],textarea{width:100%;font:16px "Noto Sans TC",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:500}
+.opts input{accent-color:var(--green);width:18px;height:18px}
+.opts label:has(input:checked){background:var(--green);color:#fff}
+.agree{margin-top:12px;display:grid;gap:10px}
+.agree label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
+.agree input{accent-color:var(--green);width:22px;height:22px;flex:none;margin-top:2px}
+.agree label:has(input:checked){background:var(--soft)}
+.err{color:var(--red);font-size:14px;font-weight:700;margin-top:6px}
+.invalid input,.invalid textarea,.agree label.invalid{border-color:var(--red)!important}
+.submit{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.submit .btn{min-height:56px;font-size:18px;padding:0 32px;background:var(--red);color:#fff}
+.closed{border:2.5px dashed var(--line);border-radius:22px;padding:28px;text-align:center;margin-top:24px}
+.done{border:2.5px solid var(--line);border-radius:22px;background:#fff;padding:26px;margin-top:24px;box-shadow:5px 5px 0 var(--line)}
+.done h3{font-size:26px;margin-bottom:8px}
+.done dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:16px 0;font-size:15px}
+.done dt{color:var(--mute)}.done dd{margin:0;overflow-wrap:anywhere}
+</style>
+<section class="band rule" id="apply">
+  <img class="deco" src="img/star.png" alt="" style="width:clamp(48px,6vw,76px);left:max(3vw,10px);top:40px;transform:rotate(-14deg)">
+  <div class="formwrap">
+    <h2>報名表</h2>
+    <p style="margin:10px 0 0;color:var(--mute)">約 3 分鐘。填到一半離開也沒關係，這台裝置會自動保存草稿。</p>
+
+    <div id="formClosed" class="closed" hidden><h3 style="font-size:22px">報名已截止</h3><p style="margin:8px 0 0;color:var(--mute)" id="closedMsg">感謝大家的熱情參與！</p></div>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend><i>1</i>品牌資料</legend>
+        <div class="f"><label for="brand">品牌名稱 <span class="req">*</span></label><input type="text" id="brand" name="brand" required maxlength="40" autocomplete="organization"></div>
+        <div class="f"><span class="lab">商品類別 <span class="req">*</span></span>
+          <div class="opts" data-name="category" data-req>
+            <label><input type="radio" name="category" value="手作飾品">手作飾品</label>
+            <label><input type="radio" name="category" value="選物雜貨">選物雜貨</label>
+            <label><input type="radio" name="category" value="服飾配件">服飾配件</label>
+            <label><input type="radio" name="category" value="插畫文創">插畫文創</label>
+            <label><input type="radio" name="category" value="香氛蠟燭">香氛蠟燭</label>
+            <label><input type="radio" name="category" value="甜點飲品">甜點飲品</label>
+            <label><input type="radio" name="category" value="其他">其他</label>
+          </div></div>
+        <div class="f"><label for="items">預計販售商品 <span class="req">*</span></label><textarea id="items" name="items" required maxlength="500" placeholder="例：手作黏土耳環、聖誕限定吊飾、手繪卡片"></textarea><div class="hint">我們以個性選品為主，可以多寫一點你的商品哪裡獨特。</div></div>
+        <div class="two">
+          <div class="f"><label for="ig">品牌 IG 帳號 <span class="req">*</span></label><input type="text" id="ig" name="ig" required placeholder="@yourbrand" autocomplete="off"></div>
+          <div class="f"><label for="link">其他連結</label><input type="url" id="link" name="link" placeholder="官網、商品照雲端資料夾"></div>
+        </div>
+        <div class="hint">IG 是主要審核依據，請確認帳號為公開。</div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>2</i>聯絡人</legend>
+        <div class="two">
+          <div class="f"><label for="name">聯絡人姓名 <span class="req">*</span></label><input type="text" id="name" name="name" required autocomplete="name"></div>
+          <div class="f"><label for="phone">手機 <span class="req">*</span></label><input type="tel" id="phone" name="phone" required inputmode="numeric" placeholder="0912345678" autocomplete="tel"><div class="hint">之後用來查詢審核結果</div></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email" required autocomplete="email"></div>
+          <div class="f"><label for="line">LINE ID</label><input type="text" id="line" name="line" autocomplete="off"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>3</i>出攤安排</legend>
+        <div class="f"><span class="lab">可出攤日期 <span class="req">*</span></span>
+          <div class="opts" data-name="days" data-req>
+            <label><input type="radio" name="days" value="兩天皆可">兩天皆可</label>
+            <label><input type="radio" name="days" value="僅 12/19（六）">僅 12/19（六）</label>
+            <label><input type="radio" name="days" value="僅 12/20（日）">僅 12/20（日）</label>
+          </div></div>
+        <div class="f"><label for="note">想對主辦說的話</label><textarea id="note" name="note" maxlength="500" placeholder="聖誕限定商品、互動活動、特殊需求…都可以寫"></textarea></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>4</i>確認事項</legend>
+        <div class="agree" id="agree">
+          <label><input type="checkbox" name="a1" required><span>我了解本次<b>免攤位費</b>，若錄取將準時於 11:00 前完成佈置、19:00 後撤攤。</span></label>
+          <label><input type="checkbox" name="a2" required><span><b>場地有限，主辦不一定能提供座位</b>，我可以接受站著顧攤。</span></label>
+          <label><input type="checkbox" name="a3" required><span>攤位尺寸待公布、<b>原則上為長桌</b>，且<b>現場不提供電源</b>，我會依此準備陳列。</span></label>
+          <label><input type="checkbox" name="a4" required><span>報名不等於錄取，我會在 12/10 回本頁查看結果。</span></label>
+        </div>
+      </fieldset>
+
+      <div class="submit"><button class="btn" type="submit" id="sendBtn">送出報名</button><span class="status" id="sendMsg"></span></div>
+    </form>
+    <div id="done" class="done" hidden></div>
+  </div>
+</section>
+
+<style>
+.check{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:520px;margin-top:18px}
+.res{margin-top:16px;max-width:520px;border:2.5px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.res b{font-size:20px}
+.res.ok{background:var(--yel)}
+</style>
+<section class="band rule" id="check">
+  <img class="deco" src="img/cane.png" alt="" style="width:clamp(56px,8vw,96px);right:max(4vw,10px);bottom:20px;transform:scaleX(-1) rotate(-10deg)">
+  <div class="wrap">
+    <h2>查詢審核結果</h2>
+    <p style="margin:10px 0 0;color:var(--mute)" id="checkIntro">輸入報名時填的手機號碼，就能看到你的報名狀態。</p>
+    <form class="check" id="checkForm" novalidate>
+      <input type="tel" id="cPhone" inputmode="numeric" placeholder="0912345678" aria-label="手機號碼">
+      <button class="btn" type="submit">查詢</button>
+    </form>
+    <div id="cRes" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.vendors{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
+.v{border:2.5px solid var(--line);border-radius:22px;padding:20px;background:#fff;box-shadow:4px 4px 0 var(--line)}
+.v:nth-child(3n+1){background:var(--yel)}
+.v:nth-child(3n+2){background:var(--green);color:#fff}
+.v .c{font-size:13px;font-weight:700;opacity:.8}
+.v h3{font-size:22px;margin:6px 0 4px}
+.v p{margin:0;font-size:14px;opacity:.9}
+.v a{font-weight:700;font-size:14px}
+.lock{margin-top:24px;border:2.5px dashed var(--line);border-radius:22px;padding:30px;text-align:center}
+.lock b{display:block;font:900 clamp(28px,5vw,44px) "Archivo",sans-serif}
+</style>
+<section class="band rule" id="list">
+  <div class="wrap">
+    <img class="deco" src="img/star.png" alt="" style="width:clamp(50px,6vw,80px);right:0;top:-6px">
+    <h2>錄取攤主名單</h2>
+    <div id="vendorBox"></div>
+  </div>
+</section>
+
+<style>
+details{border-top:1.5px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1.5px solid var(--line)}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+details p{margin:8px 0 0;color:var(--mute)}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;max-width:900px}
+.faq .tree{width:clamp(70px,10vw,120px)}
+@media(max-width:640px){.faq{grid-template-columns:1fr}.faq .tree{display:none}}
+footer{border-top:2.5px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+footer .follow{font-size:clamp(17px,2vw,21px);line-height:1.45}
+footer img{width:clamp(150px,20vw,230px);height:auto}
+</style>
+<section class="band rule">
+  <div class="wrap faq">
+    <div>
+      <h2>常見問題</h2>
+      <div style="margin-top:20px">
+        <details><summary>真的完全不用錢嗎？</summary><p>是的，不收攤位費、不抽成，也不需要保證金。</p></details>
+        <details><summary>會提供桌子和椅子嗎？</summary><p>攤位以長桌為主，尺寸會在錄取公告時提供。椅子則不一定，場地有限，請以可能需要站著顧攤為前提。</p></details>
+        <details><summary>現場有插座嗎？</summary><p>不提供電源。需要燈飾或刷卡機的話，請準備充電式或電池款。</p></details>
+        <details><summary>可以只參加一天嗎？</summary><p>可以，報名時選擇單日即可。兩天都能出攤會優先考量。</p></details>
+        <details><summary>報名後想修改資料怎麼辦？</summary><p>直接用同一支手機號碼再送出一次，主辦會以最後一筆為準。</p></details>
+        <details><summary>沒錄取會通知我嗎？</summary><p>不會另外通知，12/10 公告後可在本頁用手機號碼查詢結果。</p></details>
+        <details><summary>錄取後要做什麼？</summary><p>主辦會用你留的聯絡方式寄送攤位尺寸、進場時間與注意事項，請在期限內回覆確認出席。</p></details>
+      </div>
+    </div>
+    <img class="tree" src="img/tree.png" alt="">
+  </div>
+</section>
+
+<footer class="band">
+  <div class="follow">Follow for updates!<br><a href="https://www.instagram.com/smooch_home/" target="_blank" rel="noopener">@smooch_home</a></div>
+  <img src="img/logo.png" alt="smooch">
+</footer>
+
+<script>
+{
+/* ===== 設定區：上線前只需要改這裡 ===== */
+const CONFIG = {
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyArn3_CdtQM8LelKWIfKU7LoD1XWc6xcEhDgpLU7GpTf0CoCnOhZOUuJyC2mEUIWJSJQ/exec',                       // 貼上 Google Apps Script 網頁應用程式網址；留空 = 預覽模式
+  DEADLINE: '2026-12-09T23:59:00+08:00', // 報名截止
+  ANNOUNCE: '2026-12-10T12:00:00+08:00'  // 公告時間
+};
+/* ===================================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEMO=!CONFIG.SCRIPT_URL;
+const deadline=new Date(CONFIG.DEADLINE), announce=new Date(CONFIG.ANNOUNCE);
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const hm=d=>d.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Taipei'});
+let mode = Date.now()<deadline ? 'open' : Date.now()<announce ? 'review' : 'announced';
+
+const sample=[
+  {brand:'Pebble Studio',category:'手作飾品',ig:'@pebble.studio',intro:'黏土耳環與聖誕限定吊飾'},
+  {brand:'小日子選物',category:'選物雜貨',ig:'@little.days',intro:'韓系生活雜貨與香氛小物'},
+  {brand:'Moss Candle',category:'香氛蠟燭',ig:'@moss.candle',intro:'森林系手工蠟燭'},
+  {brand:'Doodle Mail',category:'插畫文創',ig:'@doodle.mail',intro:'手繪聖誕卡與貼紙'}
+];
+
+$('#fDeadline').textContent=`${md(deadline)} 報名截止`;
+$('#fAnnounce').textContent=`${md(announce)} 公告錄取`;
+$('#sd1').textContent=`即日起 – ${md(deadline)} ${hm(deadline)}`;
+$('#sd3').textContent=`${md(announce)} ${hm(announce)} 公告`;
+
+/* ---------- API ---------- */
+async function api(action, data){
+  if(DEMO){
+    await new Promise(r=>setTimeout(r,600));
+    if(action==='submit') return {ok:true};
+    if(action==='check'){
+      const p=data.phone;
+      if(mode!=='announced') return {ok:true,found:p.endsWith('8'),status:'待審核'};
+      return {ok:true,found:true,status:p.endsWith('8')?'錄取':'未錄取',brand:'範例品牌'};
+    }
+    if(action==='list') return {ok:true,announced:mode==='announced',vendors:sample};
+  }
+  if(action==='submit'){
+    const r=await fetch(CONFIG.SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+    return r.json();
+  }
+  const q=new URLSearchParams({action,...data});
+  const r=await fetch(CONFIG.SCRIPT_URL+'?'+q);
+  return r.json();
+}
+
+/* ---------- 狀態渲染 ---------- */
+function render(){
+  $$('#steps .step').forEach(s=>s.classList.toggle('on',s.dataset.k===mode));
+  const open=mode==='open';
+  $('#form').hidden=!open || !$('#done').hidden;
+  $('#formClosed').hidden=open;
+  if(!open) $('#done').hidden=true;
+  $('#ctaApply').hidden=!open;
+  $('#closedMsg').textContent= mode==='review' ? `感謝報名！主辦審核中，${md(announce)} ${hm(announce)} 公布結果。` : '錄取名單已公布，請見下方。';
+  $('#heroStatus').textContent= open ? `報名開放中・${md(deadline)} ${hm(deadline)} 截止` : mode==='review' ? `報名已截止・${md(announce)} 公告` : '錄取名單已公布';
+  $('#checkIntro').textContent= mode==='announced' ? '輸入報名時填的手機號碼，查看是否錄取。' : `輸入報名時填的手機號碼，確認報名是否成功。${md(announce)} 公告後也能在這裡查結果。`;
+  loadList();
+}
+
+async function loadList(){
+  const box=$('#vendorBox');
+  if(mode!=='announced'){
+    box.innerHTML=`<div class="lock"><b>${md(announce)} ${hm(announce)}</b><p style="margin:6px 0 0;color:var(--mute)">錄取名單將在這裡公布，記得回來看！</p></div>`;
+    return;
+  }
+  box.innerHTML='<p class="status">載入中…</p>';
+  try{
+    const r=await api('list',{});
+    if(!r.vendors||!r.vendors.length){box.innerHTML='<p class="status">名單整理中，請稍後再回來。</p>';return}
+    box.innerHTML=(DEMO?'<p class="status">以下為範例名單</p>':'')+'<div class="vendors">'+r.vendors.map(v=>{
+      const ig=String(v.ig||'').replace(/^@/,'');
+      return `<div class="v"><div class="c">${esc(v.category)}</div><h3>${esc(v.brand)}</h3>${v.intro?`<p>${esc(v.intro)}</p>`:''}${ig?`<a href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener">@${esc(ig)}</a>`:''}</div>`
+    }).join('')+'</div>';
+  }catch(e){box.innerHTML='<p class="status">名單載入失敗，請重新整理頁面。</p>'}
+}
+
+/* ---------- 預覽切換 ---------- */
+if(DEMO){
+  $('#demo').hidden=false;
+  $$('#demo [data-m]').forEach(b=>b.addEventListener('click',()=>{
+    mode=b.dataset.m;
+    $$('#demo [data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('#cRes').innerHTML='';
+    render();
+  }));
+}
+
+/* ---------- 草稿 ---------- */
+const form=$('#form'), KEY='xmas-vendor-draft';
+function collect(){
+  const o={};
+  for(const [k,v] of new FormData(form)) o[k]=v;
+  return o;
+}
+try{
+  const d=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(d){
+    for(const [k,v] of Object.entries(d)){
+      form.querySelectorAll(`[name="${CSS.escape(k)}"]`).forEach(el=>{ if(el.type==='radio') el.checked=el.value===v; else if(el.type==='checkbox') el.checked=!!v; else el.value=v; });
+    }
+  }
+}catch(e){}
+form.addEventListener('input',()=>{ try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){} });
+form.addEventListener('change',e=>{ const w=e.target.closest('.f,label'); if(w){w.classList.remove('invalid'); w.querySelector?.('.err')?.remove()} });
+
+/* ---------- 驗證 ---------- */
+const normPhone=p=>String(p).replace(/\D/g,'');
+function mark(el,msg){
+  const w=el.closest('.f')||el.closest('label');
+  w.classList.add('invalid');
+  if(msg && w.classList.contains('f') && !w.querySelector('.err')) w.insertAdjacentHTML('beforeend',`<div class="err">${esc(msg)}</div>`);
+  return w;
+}
+function validate(){
+  $$('.invalid').forEach(x=>x.classList.remove('invalid')); $$('.err').forEach(x=>x.remove());
+  const bad=[];
+  ['brand','items','ig','name'].forEach(id=>{ if(!$('#'+id).value.trim()) bad.push(mark($('#'+id),'這一欄必填')) });
+  $$('.opts[data-req]').forEach(g=>{ if(!form[g.dataset.name].value) bad.push(mark(g,'請選擇一項')) });
+  if(!/^09\d{8}$/.test(normPhone($('#phone').value))) bad.push(mark($('#phone'),'請填 09 開頭的 10 碼手機號碼'));
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#email').value.trim())) bad.push(mark($('#email'),'Email 格式不正確'));
+  const link=$('#link').value.trim(); if(link && !/^https?:\/\//i.test(link)) bad.push(mark($('#link'),'請貼完整網址（https:// 開頭）'));
+  $$('#agree input').forEach(c=>{ if(!c.checked) bad.push(mark(c)) });
+  if($$('#agree label.invalid').length) $('#agree').insertAdjacentHTML('afterend','<div class="err">請逐項勾選確認</div>');
+  if(bad.length) bad[0].scrollIntoView({behavior:'smooth',block:'center'});
+  return !bad.length;
+}
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(Date.now()>=deadline && !DEMO){ mode='review'; render(); return; }
+  if(!validate()) return;
+  const data=collect(); data.phone=normPhone(data.phone); data.ig='@'+data.ig.trim().replace(/^@/,'');
+  ['a1','a2','a3','a4'].forEach(k=>delete data[k]); data.agreed='已確認全部事項';
+  const btn=$('#sendBtn'); btn.disabled=true; btn.textContent='送出中…'; $('#sendMsg').textContent='';
+  try{
+    const r=await api('submit',data);
+    if(!r.ok) throw new Error(r.error||'fail');
+    try{localStorage.removeItem(KEY)}catch(e){}
+    form.hidden=true;
+    const rows=[['品牌',data.brand],['類別',data.category],['IG',data.ig],['聯絡人',data.name],['手機',data.phone],['出攤日期',data.days]];
+    $('#done').innerHTML=`<h3>報名完成 🎄</h3><p style="margin:0">${r.updated?'已更新你之前的報名資料。':'我們已收到你的報名，不需要再私訊確認。'}</p>
+      <dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <p style="margin:0;font-size:15px"><b>${md(announce)} ${hm(announce)}</b> 公告結果，屆時回本頁用手機號碼查詢即可。建議截圖保存這個畫面。</p>
+      ${DEMO?'<p class="status">（預覽模式：資料未實際送出）</p>':''}`;
+    $('#done').hidden=false;
+    $('#done').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    $('#sendMsg').textContent='送出失敗，請檢查網路後再試一次；持續失敗請私訊 IG @smooch_home';
+  }finally{ btn.disabled=false; btn.textContent='送出報名'; }
+});
+
+/* ---------- 查詢 ---------- */
+$('#checkForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const p=normPhone($('#cPhone').value), out=$('#cRes');
+  if(!/^09\d{8}$/.test(p)){ out.innerHTML='<div class="err">請輸入 09 開頭的 10 碼手機號碼</div>'; return; }
+  out.innerHTML='<p class="status">查詢中…</p>';
+  try{
+    const r=await api('check',{phone:p});
+    if(!r.found){ out.innerHTML=`<div class="res"><b>查無報名紀錄</b><p style="margin:6px 0 0">請確認號碼是否與報名時相同${mode==='open'?'，或直接到上方報名':''}。</p></div>`; return; }
+    const s=r.status;
+    const msg = s==='錄取' ? '<b>恭喜錄取！🎉</b><p style="margin:6px 0 0">主辦會透過 Email / LINE 寄送攤位尺寸與進場資訊，請留意訊息並回覆確認出席。</p>'
+      : s==='備取' ? '<b>備取</b><p style="margin:6px 0 0">若有攤位釋出，主辦會主動聯繫你。</p>'
+      : s==='未錄取' ? '<b>這次沒有錄取</b><p style="margin:6px 0 0">謝謝你的報名！期待下次市集再相遇。</p>'
+      : `<b>報名成功，審核中</b><p style="margin:6px 0 0">${md(announce)} ${hm(announce)} 公告後再回來查詢結果。</p>`;
+    out.innerHTML=`<div class="res ${s==='錄取'?'ok':''}">${msg}</div>`+(DEMO?'<p class="status">預覽：號碼結尾 8 = 有報名／錄取，其他 = 查無或未錄取</p>':'');
+  }catch(err){ out.innerHTML='<div class="err">查詢失敗，請稍後再試</div>'; }
+});
+
+render();
+}
+</script>
+</body>
+</html>
